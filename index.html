@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Study Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-title">
+        <p class="eyebrow">Academic Notebook</p>
+        <h1>Personal Study Planner</h1>
+        <p class="subtitle">Organize your subjects, estimate study blocks, and work through topics steadily.</p>
+      </div>
+
+      <section class="stats" aria-label="Study summary">
+        <div class="stat-item">
+          <span class="stat-label">Tasks</span>
+          <strong id="total-count" class="stat-value">0</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Completed</span>
+          <strong id="completed-count" class="stat-value">0</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Planned Time</span>
+          <strong id="total-minutes" class="stat-value">0 min</strong>
+        </div>
+      </section>
+    </header>
+
+    <main class="workspace">
+      <section class="panel composer" aria-label="Add a study task">
+        <div class="panel-header">
+          <h2>Add Study Task</h2>
+          <p class="panel-hint">Break coursework into focused sessions.</p>
+        </div>
+
+        <form id="task-form" class="task-form">
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input
+              type="text"
+              id="subject"
+              name="subject"
+              placeholder="e.g., Organic Chemistry"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="topic">Topic</label>
+            <input
+              type="text"
+              id="topic"
+              name="topic"
+              placeholder="e.g., Reaction mechanisms ch. 4"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="due-date">Due Date</label>
+              <input type="date" id="due-date" name="dueDate" required />
+            </div>
+
+            <div class="form-group">
+              <label for="minutes">Duration (min)</label>
+              <input
+                type="number"
+                id="minutes"
+                name="minutes"
+                min="5"
+                max="600"
+                step="5"
+                value="30"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Add to Study Plan</button>
+        </form>
+      </section>
+
+      <section class="panel planner" aria-label="Study tasks">
+        <div class="list-header">
+          <h2>Study Plan</h2>
+          <div class="filters" role="group" aria-label="Filter study tasks">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
+              All
+            </button>
+            <button type="button" class="filter-btn" data-filter="todo" aria-pressed="false">
+              To Do
+            </button>
+            <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">
+              Done
+            </button>
+          </div>
+        </div>
+
+        <p id="overdue-banner" class="overdue-banner" role="status" hidden></p>
+        <p id="empty-state" class="empty-state">
+          No study tasks yet. Add your first topic on the left to begin.
+        </p>
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Saved locally in this browser—your plan stays ready when you return.</p>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
